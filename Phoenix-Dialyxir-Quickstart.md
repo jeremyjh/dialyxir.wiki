@@ -5,12 +5,12 @@ Assuming you've just generated a new Phoenix project using 1.2:
 Edit your `mix.exs`:
 
 In `deps` add: 
-```
+```Elixir
 {:dialyxir, "~> 0.3.5"}
 ```
 
 In `project` add:
-```
+```Elixir
 dialyzer: [plt_add_deps: :transitive]
 ```
 At the command line run:
