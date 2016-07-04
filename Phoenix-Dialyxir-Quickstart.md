@@ -63,4 +63,6 @@ defmodule Myapp.PageView do
 end
 ```
 
-This should give you a completely clean run with no errors.
+`mix dialyzer` should now give you a completely clean run with no errors.
+
+
