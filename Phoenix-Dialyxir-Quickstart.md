@@ -63,7 +63,4 @@ defmodule Myapp.PageView do
 end
 ```
 
-Spurious warnings are a drag so I hope we can figure this one out, but for now you'll just need to ignore it. If you really don't want to see it can you can pass the no _match arg to dialyzer e.g. 
-`mix dialyzer -Wno_match` 
-
-That will give you a completely clean run with no errors. You can also add that in your mix.exs file, but I really do not recommend this because this warning could be an important one you'd want to see in other places.
+This should give you a completely clean run with no errors.
