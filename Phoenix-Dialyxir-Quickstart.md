@@ -59,7 +59,7 @@ Add the attribute below to suppress this.
 ```Elixir
 defmodule Myapp.PageView do
   use Chat.Web, :view
-  @dialyzer({:no_match})
+  @dialyzer :no_match
 end
 ```
 
