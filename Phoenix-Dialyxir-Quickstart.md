@@ -23,6 +23,12 @@ As of July, 2016 there are some spurious warnings in the default project. At lea
 
 Example file names for a project named `myapp`:
 
+The Ecto.Repo __using__ macro emits code that will cause warnings that look like: 
+
+`repo.ex:2: Function rollback/1 has no local return`
+
+To silence these:
+
 In `lib/myapp/repo.ex` add the @dialyzer attribute as below:
 
 ```Elixir
@@ -31,6 +37,9 @@ defmodule Myapp.Repo do
   @dialyzer {:nowarn_function, rollback: 1}
 end
 ```
+
+The Gettext macro, due to a [bug](https://github.com/elixir-lang/gettext/issues/98) in Elixir 1.3.1 (will be fixed in 1.3.2), emits lines like this:
+`gettext.ex:1: The inferred type for the 1st argument of 'MACRO-dgettext'/3 ({_,_}) is not a supertype of #{}, which is expected type for this argument in the callback of the 'Elixir.Gettext.Backend' behaviour`
 
 Similarly, add this attribute in `web/gettext.ex`:
 ```Elixir
@@ -41,10 +50,10 @@ Similarly, add this attribute in `web/gettext.ex`:
             ]
 ```
 
-There is one more warning which I have not figured out how to suppress. The default PageView module (which includes `web/page/index.html.eex`) will emit the warning: 
+The default PageView module (which includes `web/page/index.html.eex`) will emit the warning: 
 `index.html.eex:1: The pattern {'safe', _@2} can never match the type binary()` 
 
-As far as I know, this code is generating a function that is compiled into the Myapp.PageView module - it is in that beam file. But adding the expected attribute does not silence the warning:
+Add the attribute below to suppress this.
 
 `web/views/page_view.ex`
 ```Elixir
