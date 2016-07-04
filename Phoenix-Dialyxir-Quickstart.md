@@ -1,5 +1,3 @@
-Sure, it is really straightforward. 
-
 Assuming you've just generated a new Phoenix project using 1.2:  
 
 Edit your `mix.exs`:
