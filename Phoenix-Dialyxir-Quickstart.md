@@ -63,6 +63,18 @@ defmodule Myapp.PageView do
 end
 ```
 
-`mix dialyzer` should now give you a completely clean run with no errors.
+If you use `Phoenix.Presence` then in each of your `Phoenix.Presence` modules add this right after the `use` line:
+```Elixir
+  @dialyzer [
+    {:nowarn_function, 'init': 1},
+    {:nowarn_function, 'track': 3},
+    {:nowarn_function, 'track': 4},
+    {:nowarn_function, 'update': 3},
+    {:nowarn_function, 'update': 4},
+    ]
+```
 
-
+`mix dialyzer` should now give you a completely clean run with no errors unless you use Phoenix.Presence, which still causes this on each `use Phoenix.Presence` line:
+```Elixir
+my_presence.ex:75: Expression produces a value of type {'ok',pid()}, but this value is unmatched
+```
