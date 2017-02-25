@@ -28,7 +28,7 @@ def project do
  [ app: :my_app,
    version: "0.0.1",
    deps: deps,
-   dialyzer: [plt_add_apps: :phoenix_live_reload]
+   dialyzer: [plt_add_apps: [:phoenix_live_reload]]
  ]
 end
 ```
