@@ -4,7 +4,7 @@ Edit your `mix.exs`:
 
 In `deps` add: 
 ```Elixir
-{:dialyxir, "~> 0.3.5", only: [:dev]}
+{:dialyxir, "~> 0.5.0", only: [:dev]}
 ```
 
 In `project` add:
@@ -13,7 +13,7 @@ dialyzer: [plt_add_deps: :transitive]
 ```
 At the command line run:
 
-`mix do deps.get, deps.compile, dialyzer.plt`
+`mix do deps.get, deps.compile, dialyzer --plt`
 
 Now you are all set, you can run `mix dialyzer` anytime you want to check your project.
 
