@@ -4,7 +4,8 @@ Edit your `mix.exs`:
 
 In `deps` add: 
 ```Elixir
-{:dialyxir, "~> 0.5.0", only: [:dev]}
+{:dialyxir, "~> 0.5.0", only: [:dev], runtime: false}
+
 ```
 
 In `project` add:
