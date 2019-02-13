@@ -79,3 +79,7 @@ If you use `Phoenix.Presence` then in each of your `Phoenix.Presence` modules ad
 ```Elixir
 my_presence.ex:75: Expression produces a value of type {'ok',pid()}, but this value is unmatched
 ```
+
+
+It is also good to notice that in new phoenix projects (Elixir 1.8.1 and Phoenix 1.4.0), when following the above configuration a warning of `lib/phoenix/router.ex:2: Function call/2 has no local return` is emitted.
+More details [here](https://github.com/phoenixframework/phoenix/issues/2750)
